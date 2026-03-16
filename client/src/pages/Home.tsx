@@ -180,10 +180,12 @@ export default function Home() {
         {error && <p className="text-red-500">{error}</p>}
 
         {analysisResult && (
-          <pre className="bg-gray-50 p-3 rounded text-sm overflow-auto">
-            {JSON.stringify(analysisResult, null, 2)}
-          </pre>
+          <div className="bg-white-50 p-4 rounded text-sm text-gray-600 whitespace-pre-wrap leading-relaxed">
+            {analysisResult.summary?.replace(/\\n/g, "\n")}
+          </div>
         )}
+
+
 
         {!analysisResult && !isLoading && !error && (
           <p className="text-gray-400">결과가 여기에 표시됩니다.</p>
